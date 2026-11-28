@@ -1,0 +1,117 @@
+/* Deal Beacon: Black Friday 2026. Dark navy board, amber signal colour, one job per rule. */
+:root {
+  --navy: #101c2e;
+  --navy-soft: #16283f;
+  --paper: #f6f3ec;
+  --card: #ffffff;
+  --ink: #17222f;
+  --muted: #5b6b7c;
+  --line: #d9d2c4;
+  --amber: #f5a623;
+  --green: #1e7d4d;
+  --blue: #2563eb;
+  --grey: #6b7280;
+  --red: #b3261e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+a { color: var(--blue); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+.top { background: var(--navy); color: #fff; padding: 22px 0 18px; }
+.brand {
+  color: #fff; text-decoration: none;
+  font-size: 30px; font-weight: 800; letter-spacing: -0.5px;
+}
+.brand::first-letter { color: var(--amber); }
+.tagline { margin: 4px 0 0; color: #b9c6d6; font-size: 15px; }
+.stats {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin: 20px 0 6px; padding: 0; list-style: none;
+}
+.stats li {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 16px; font-size: 14px;
+}
+.stats b { display: block; font-size: 22px; color: var(--navy); }
+.controls {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px; margin: 14px 0 18px;
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+}
+.controls input[type="search"], .controls select {
+  font: inherit; padding: 9px 10px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+}
+.controls input[type="search"] { flex: 1 1 220px; min-width: 180px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.chip {
+  font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.countline { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px; display: flex; flex-direction: column; gap: 8px;
+}
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.meta { font-size: 13px; color: var(--muted); }
+.store { font-weight: 700; color: var(--navy); }
+.price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.now { font-size: 26px; font-weight: 800; color: var(--navy); }
+.was { color: var(--muted); text-decoration: line-through; }
+.off {
+  background: var(--amber); color: var(--navy); font-weight: 800;
+  font-size: 13px; padding: 2px 8px; border-radius: 999px;
+}
+.save { font-size: 14px; color: var(--green); font-weight: 700; }
+.verdict {
+  font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 8px;
+  display: inline-block; width: fit-content;
+}
+.verdict.new-low { background: #dcf5e5; color: var(--green); }
+.verdict.strong { background: #dbeafe; color: var(--blue); }
+.verdict.routine { background: #f1f1f1; color: var(--grey); }
+.note { font-size: 13.5px; color: #3c4a5a; margin: 0; }
+.checked { font-size: 12.5px; color: var(--muted); }
+.buy {
+  margin-top: auto; display: inline-block; text-align: center;
+  background: var(--navy); color: #fff; text-decoration: none;
+  font-weight: 700; padding: 10px 14px; border-radius: 9px;
+}
+.buy:hover { background: var(--navy-soft); }
+.detail {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 22px; margin: 20px 0;
+}
+.detail h2 { margin: 0 0 6px; font-size: 26px; }
+.detail .price-row { margin: 12px 0; }
+.detail table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14px; }
+.detail th, .detail td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+.detail th { color: var(--muted); font-weight: 600; }
+.back { display: inline-block; margin-top: 20px; }
+.empty {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 28px; text-align: center; color: var(--muted);
+}
+footer { color: var(--muted); font-size: 13.5px; padding: 8px 16px 36px; }
+footer p { max-width: 760px; }
+@media (max-width: 560px) {
+  .brand { font-size: 25px; }
+  .now { font-size: 23px; }
+  .detail h2 { font-size: 21px; }
+  .stats li { flex: 1 1 40%; }
+}
